@@ -1,0 +1,28 @@
+/* Popup xác nhận dùng chung (assets/lm-dialog.js), 2026-11-06, Claude */
+dialog.lm-dlg{position:fixed;inset:0;margin:auto;width:min(400px,calc(100vw - 32px));max-width:none;height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid #e2e8f0;border-radius:16px;background:#fff;color:#0f172a;box-shadow:0 24px 60px rgb(15 23 42 / .28);font:400 15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;animation:lm-dlg-in .16s ease-out}
+dialog.lm-dlg::backdrop{background:rgb(15 23 42 / .55);backdrop-filter:blur(2px)}
+dialog.lm-dlg.lm-dlg-plain{z-index:2147483000;box-shadow:0 0 0 100vmax rgb(15 23 42 / .55)}
+dialog.lm-dlg .lm-dlg-box{display:block;margin:0;padding:24px 22px 20px;background:none;border:0}
+dialog.lm-dlg .lm-dlg-icon{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:#dbeafe;color:#2563eb;font:800 22px/1 system-ui,sans-serif}
+dialog.lm-dlg.lm-dlg-danger .lm-dlg-icon{background:#fee2e2;color:#dc2626}
+dialog.lm-dlg .lm-dlg-title{margin:0 0 6px;padding:0;border:0;font:700 17px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:inherit;letter-spacing:0;text-transform:none}
+dialog.lm-dlg .lm-dlg-msg{margin:0 0 18px;padding:0;color:#475569;font:inherit;white-space:pre-line;overflow-wrap:anywhere}
+dialog.lm-dlg .lm-dlg-input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:-6px 0 18px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font:400 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:left}
+dialog.lm-dlg .lm-dlg-input:focus{outline:2px solid #2563eb;outline-offset:1px;border-color:#2563eb}
+dialog.lm-dlg .lm-dlg-btns{display:flex;gap:10px;margin:0;padding:0}
+dialog.lm-dlg .lm-dlg-btn{flex:1 1 0;min-width:0;min-height:44px;margin:0;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-transform:none;letter-spacing:0;box-shadow:none;cursor:pointer}
+dialog.lm-dlg .lm-dlg-btn:hover{background:#f1f5f9}
+dialog.lm-dlg .lm-dlg-yes{border-color:#2563eb;background:#2563eb;color:#fff}
+dialog.lm-dlg .lm-dlg-yes:hover{border-color:#1d4ed8;background:#1d4ed8}
+dialog.lm-dlg.lm-dlg-danger .lm-dlg-yes{border-color:#dc2626;background:#dc2626}
+dialog.lm-dlg.lm-dlg-danger .lm-dlg-yes:hover{border-color:#b91c1c;background:#b91c1c}
+dialog.lm-dlg .lm-dlg-btn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+:root[data-theme=dark] dialog.lm-dlg{border-color:#334155;background:#0f172a;color:#f1f5f9}
+:root[data-theme=dark] dialog.lm-dlg .lm-dlg-msg{color:#cbd5e1}
+:root[data-theme=dark] dialog.lm-dlg .lm-dlg-input{border-color:#475569;background:#1e293b;color:#f1f5f9}
+:root[data-theme=dark] dialog.lm-dlg .lm-dlg-no{border-color:#475569;background:#1e293b;color:#f1f5f9}
+:root[data-theme=dark] dialog.lm-dlg .lm-dlg-no:hover{background:#334155}
+:root[data-theme=dark] dialog.lm-dlg .lm-dlg-icon{background:#1e3a8a;color:#bfdbfe}
+:root[data-theme=dark] dialog.lm-dlg.lm-dlg-danger .lm-dlg-icon{background:#7f1d1d;color:#fecaca}
+@keyframes lm-dlg-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){dialog.lm-dlg{animation:none}}

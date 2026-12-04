@@ -1,0 +1,163 @@
+/* widget.css — Chat hỗ trợ dichvu321.com. Mọi lớp bọc trong .dvchat để không đụng CSS site. (2026-11-17, Claude) */
+.dvchat, .dvchat * { box-sizing: border-box; }
+.dvchat {
+  --dvc: #2563eb; --dvc-d: #1d4ed8; --dvbg: #fff; --dvtxt: #111827; --dvmut: #6b7280;
+  --dvme: #2563eb; --dvme-t: #fff; --dvthem: #f1f3f5; --dvthem-t: #111827; --dvbd: #e5e7eb;
+  /* --lm-consent-h / --lm-chat-dock-h: chiều cao thanh cookie (analytics.php) hoặc thanh dock dưới đáy trên mobile, để nút chat không đè nút bên dưới (2026-11-30, Claude) */
+  position: fixed; right: 20px; bottom: calc(20px + max(var(--lm-consent-h, 0px), var(--lm-chat-dock-h, 0px))); z-index: 2147483000;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 14px; line-height: 1.45;
+}
+@media (prefers-color-scheme: dark) {
+  .dvchat { --dvbg:#1f2430; --dvtxt:#e5e7eb; --dvmut:#9aa4b2; --dvthem:#2a3140; --dvthem-t:#e5e7eb; --dvbd:#39414f; }
+}
+
+/* Launcher: icon + chữ */
+.dvchat-launch {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  background: var(--dvc); color: #fff; border: none; border-radius: 999px;
+  padding: 11px 16px 11px 14px; box-shadow: 0 6px 22px rgba(37,99,235,.38); font: inherit; font-weight: 600;
+  transition: transform .12s ease, background .12s ease; position: relative;
+}
+.dvchat-launch:hover { background: var(--dvc-d); transform: translateY(-1px); }
+.dvchat-launch.dvchat-open { display: none; }
+.dvchat-launch-txt { white-space: nowrap; }
+.dvchat-badge {
+  position: absolute; top: -6px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+  background: #ef4444; color: #fff; border-radius: 999px; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--dvbg);
+}
+
+/* Tab nhỏ ở cạnh phải khi đã ẩn */
+.dvchat-edge {
+  position: fixed; right: 0; bottom: calc(90px + max(var(--lm-consent-h, 0px), var(--lm-chat-dock-h, 0px))); width: 40px; height: 44px; border: none; cursor: pointer;
+  background: var(--dvc); color: #fff; border-radius: 12px 0 0 12px; box-shadow: -3px 3px 14px rgba(0,0,0,.18);
+  display: flex; align-items: center; justify-content: center;
+}
+.dvchat-edge.dvchat-edge-un::after { content: ""; position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; background: #ef4444; border-radius: 50%; box-shadow: 0 0 0 2px var(--dvc); }
+
+/* Panel */
+.dvchat-panel {
+  width: 360px; max-width: calc(100vw - 32px); height: 520px; max-height: calc(100vh - 110px);
+  background: var(--dvbg); color: var(--dvtxt); border: 1px solid var(--dvbd); border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.28); display: flex; flex-direction: column; overflow: hidden;
+}
+.dvchat-panel.dvchat-drag { outline: 2px dashed var(--dvc); outline-offset: -6px; }
+.dvchat-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 15px; background: var(--dvc); color: #fff; }
+.dvchat-head-t { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.dvchat-dot { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.3); }
+.dvchat-head-acts { display: flex; gap: 2px; }
+.dvchat-ic { background: transparent; border: none; color: #fff; cursor: pointer; width: 30px; height: 30px; border-radius: 8px; font-size: 15px; line-height: 1; }
+.dvchat-ic:hover { background: rgba(255,255,255,.18); }
+
+.dvchat-warn { padding: 6px 12px; font-size: 11.5px; line-height: 1.4; color: #b45309; background: rgba(245, 158, 11, .12); border-bottom: 1px solid rgba(245, 158, 11, .3); text-align: center; }
+.dvchat-status { padding: 6px 12px; font-size: 12px; color: var(--dvmut); background: var(--dvthem); text-align: center; }
+
+.dvchat-msgs { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+.dvchat-more { align-self: center; background: var(--dvthem); color: var(--dvtxt); border: 1px solid var(--dvbd); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer; margin-bottom: 4px; }
+.dvchat-row { display: flex; }
+.dvchat-me { justify-content: flex-end; }
+.dvchat-them { justify-content: flex-start; }
+.dvchat-bub { max-width: 78%; }
+.dvchat-txt { padding: 9px 12px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; }
+.dvchat-me .dvchat-txt { background: var(--dvme); color: var(--dvme-t); border-bottom-right-radius: 4px; }
+.dvchat-them .dvchat-txt { background: var(--dvthem); color: var(--dvthem-t); border-bottom-left-radius: 4px; }
+.dvchat-img { max-width: 220px; max-height: 260px; border-radius: 12px; cursor: pointer; display: block; }
+.dvchat-seen { font-size: 11px; color: var(--dvmut); text-align: right; margin-top: 2px; }
+.dvchat-col { display: flex; flex-direction: column; max-width: 82%; }
+.dvchat-me .dvchat-col { align-items: flex-end; }
+.dvchat-who { font-size: 11px; color: var(--dvmut); margin: 0 0 3px 4px; display: flex; align-items: center; gap: 4px; }
+.dvchat-who::before { content: "🤖"; font-size: 12px; }
+.dvchat-col .dvchat-bub { max-width: 100%; }
+/* nút dưới tin AI — mỗi nút MỘT DÒNG */
+.dvchat-btns { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin-top: 8px; }
+/* chữ trong bong bóng: bước/gạch đầu dòng thụt treo, dòng trống thành khoảng cách (2026-11-17, Claude) */
+.dvchat-gap { height: 8px; }
+.dvchat-li { display: flex; gap: 6px; margin-top: 4px; }
+.dvchat-ln + .dvchat-li, .dvchat-gap + .dvchat-li { margin-top: 2px; }
+.dvchat-li + .dvchat-ln { margin-top: 6px; }
+.dvchat-ln + .dvchat-ln { margin-top: 3px; }
+.dvchat-mk { flex: 0 0 auto; min-width: 14px; font-weight: 600; color: var(--dvc); }
+.dvchat-me .dvchat-mk { color: inherit; }
+.dvchat-lt { flex: 1; min-width: 0; }
+.dvchat-txt b { font-weight: 650; }
+/* ảnh hướng dẫn trợ lý ảo gửi kèm */
+.dvchat-help { margin-top: 8px; max-width: 230px; border: 1px solid var(--dvbd); border-radius: 12px; overflow: hidden; background: var(--dvbg); }
+.dvchat-helpimg { display: block; width: 100%; max-height: 280px; object-fit: cover; object-position: top; cursor: zoom-in; }
+.dvchat-helpcap { font-size: 12px; line-height: 1.35; color: var(--dvmut); padding: 5px 9px 6px; }
+/* nút gợi ý: nhỏ, xếp ngang, tự xuống dòng */
+.dvchat-sugg { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+.dvchat-sugg .dvchat-chip { width: auto; max-width: 100%; padding: 6px 11px; font-size: 12.5px; border-radius: 999px; }
+.dvchat-chip { background: var(--dvbg); color: var(--dvc); border: 1px solid var(--dvc); border-radius: 10px; padding: 9px 13px; font: inherit; font-size: 13.5px; cursor: pointer; line-height: 1.25; text-align: left; width: 100%; }
+.dvchat-chip:hover { background: var(--dvc); color: #fff; }
+.dvchat-chip:disabled { opacity: .5; cursor: default; }
+/* thẻ link (tiêu đề bài) */
+.dvchat-card { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--dvbd); border-radius: 12px; background: var(--dvbg); text-decoration: none; color: var(--dvtxt); }
+.dvchat-card:hover { border-color: var(--dvc); }
+.dvchat-card-ic { font-size: 20px; flex: 0 0 auto; }
+.dvchat-card-tx { display: flex; flex-direction: column; min-width: 0; }
+.dvchat-card-t { font-weight: 600; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dvchat-card-s { font-size: 12px; color: var(--dvc); }
+/* video nhúng */
+.dvchat-cardttl { font-weight: 600; font-size: 13.5px; margin-top: 8px; }
+.dvchat-video { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; margin-top: 6px; background: #000; display: block; }
+iframe.dvchat-video { border: 0; }
+/* thẻ đơn / thanh toán / key */
+.dvchat-ocard { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--dvbd); border-radius: 12px; background: var(--dvbg); }
+.dvchat-otitle { font-weight: 700; }
+.dvchat-oprice { font-size: 18px; font-weight: 800; color: var(--dvc); margin-top: 2px; }
+.dvchat-onote { font-size: 12px; color: var(--dvmut); margin-top: 3px; }
+.dvchat-pcard { margin-top: 8px; padding: 12px; border: 1px solid var(--dvbd); border-radius: 12px; background: var(--dvbg); display: flex; flex-direction: column; gap: 6px; }
+.dvchat-qr { width: 150px; height: 150px; align-self: center; border-radius: 8px; background: #fff; }
+.dvchat-kv { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.dvchat-kv-k { color: var(--dvmut); min-width: 92px; flex: 0 0 auto; }
+.dvchat-kv-v { font-weight: 600; word-break: break-all; }
+.dvchat-copy { margin-left: auto; background: var(--dvthem); border: 1px solid var(--dvbd); border-radius: 6px; padding: 2px 7px; cursor: pointer; font-size: 12px; flex: 0 0 auto; }
+.dvchat-amt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: var(--dvthem); }
+.dvchat-amt-k { color: var(--dvmut); font-size: 12px; flex: 1 1 100%; }
+.dvchat-amt-v { font-size: 20px; font-weight: 800; color: var(--dvc); }
+.dvchat-pwarn { font-size: 12px; color: #b45309; background: #fef3c7; border-radius: 8px; padding: 6px 9px; }
+@media (prefers-color-scheme: dark) { .dvchat-pwarn { color: #fde68a; background: #3a2e10; } }
+.dvchat-kcard { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.dvchat-key { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border: 1px dashed var(--dvc); border-radius: 10px; background: var(--dvbg); }
+.dvchat-key code { font-size: 15px; font-weight: 700; letter-spacing: .5px; word-break: break-all; }
+.dvchat-spin { opacity: .7; }
+/* tin hệ thống (căn giữa) */
+.dvchat-sysrow { display: flex; justify-content: center; margin: 4px 0; }
+.dvchat-sys { background: var(--dvthem); color: var(--dvmut); font-size: 12px; padding: 4px 12px; border-radius: 999px; text-align: center; max-width: 90%; }
+
+.dvchat-typing { padding: 2px 14px 6px; font-size: 12px; color: var(--dvmut); font-style: italic; }
+
+.dvchat-foot { display: flex; align-items: flex-end; gap: 6px; padding: 8px; border-top: 1px solid var(--dvbd); background: var(--dvbg); }
+.dvchat-attach, .dvchat-send { flex: 0 0 auto; width: 38px; height: 38px; border: none; border-radius: 10px; cursor: pointer; font-size: 17px; }
+.dvchat-attach { background: var(--dvthem); color: var(--dvtxt); }
+.dvchat-send { background: var(--dvc); color: #fff; }
+.dvchat-send:hover { background: var(--dvc-d); }
+.dvchat-text {
+  flex: 1; resize: none; border: 1px solid var(--dvbd); border-radius: 10px; padding: 9px 11px; font: inherit;
+  background: var(--dvbg); color: var(--dvtxt); max-height: 110px; min-height: 38px; outline: none;
+}
+.dvchat-text:focus { border-color: var(--dvc); }
+
+/* ---- Điện thoại: panel toàn màn hình, chống zoom khi gõ, chừa tai thỏ + home-bar ---- */
+@media (max-width: 560px) {
+  .dvchat { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px) + max(var(--lm-consent-h, 0px), var(--lm-chat-dock-h, 0px))); }
+  .dvchat-panel {
+    position: fixed; inset: 0; width: 100%; max-width: 100%;
+    height: 100vh; height: 100dvh; max-height: 100dvh;
+    border: 0; border-radius: 0; box-shadow: none;
+  }
+  .dvchat-head { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+  .dvchat-foot { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .dvchat-text { font-size: 16px; }                         /* ≥16px: iOS không tự phóng to khi focus */
+  .dvchat-attach, .dvchat-send { width: 44px; height: 44px; } /* vùng chạm đủ lớn */
+  .dvchat-ic { width: 38px; height: 38px; }
+  .dvchat-bub { max-width: 82%; }
+  .dvchat-img { max-width: 72vw; max-height: 60vh; }
+  .dvchat-edge { bottom: calc(90px + env(safe-area-inset-bottom, 0px) + max(var(--lm-consent-h, 0px), var(--lm-chat-dock-h, 0px))); }
+  .dvchat-launch { padding: 13px 18px 13px 15px; }          /* nút to hơn cho ngón tay */
+}
+/* Khóa cuộn trang nền khi mở chat toàn màn hình trên điện thoại */
+@media (max-width: 560px) {
+  html.dvchat-lock, html.dvchat-lock body { overflow: hidden; height: 100%; }
+}
+.dvchat-ai { padding: 6px 12px; font-size: 11.5px; line-height: 1.4; color: var(--dvmut); background: rgba(99, 102, 241, .08); border-bottom: 1px solid rgba(99, 102, 241, .2); text-align: center; }

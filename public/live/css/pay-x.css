@@ -1,0 +1,23 @@
+/* USDT + thẻ cào trong khối mua key (2026-10-25). Dùng biến màu của live.css/hud-bridge.css để khớp sáng/tối. */
+.mbpay-method{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.mbpay-method .mbpay-tier{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;min-width:0}
+.mbpay input[type=text],.mbpay select,.mbpay #xpay-days,.mbpay #ppay-days{display:block;box-sizing:border-box;width:100%;max-width:none;margin:8px 0;padding:10px;border:1px solid var(--border-subtle,var(--line));border-radius:8px;background:var(--panel-2,var(--surface));color:var(--heading,var(--ink));font:inherit;font-size:16px}
+.mbpay input[type=text]::placeholder{color:var(--muted);opacity:.8}
+.mbpay select{appearance:auto}
+.xp-box>label,.xp-box>b{display:block}
+.xp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.xp-chips label{cursor:pointer;font-weight:600;position:relative}
+.xp-chips input{position:absolute;opacity:0;pointer-events:none}
+.xp-chips span{display:inline-block;padding:8px 12px;border:1.5px solid var(--border-subtle,var(--line));border-radius:12px;background:var(--panel-2,var(--surface));font-size:13px;color:var(--ink)}
+.xp-chips input:checked+span{border-color:var(--gold,var(--accent));box-shadow:0 0 12px rgb(var(--accent-rgb,37 99 235) / .2);font-weight:700}
+.xp-chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.xp-line{margin:10px 0;padding:10px 12px;border:1px dashed var(--border-subtle,var(--line));border-radius:10px;background:var(--panel-2,var(--surface));font-weight:600;color:var(--ink)}
+.xp-warn{color:var(--muted);font-size:12px;margin:10px 0}
+.mbpay #xpay-card-send{display:block;width:100%;padding:12px 14px;font-weight:700;font-size:14px;margin-top:10px;background:linear-gradient(135deg,var(--btn-a,#2563eb),var(--btn-b,#1d4ed8));color:var(--btn-ink,#fff);border:0}
+.mbpay #xpay-order>button,.mbpay #xpay-order>.xp-btn{display:inline-block;margin-top:10px;padding:12px 14px;font-weight:700;font-size:14px}
+.xp-status{margin:10px 0;padding:12px;border-radius:10px;text-align:center;border:1px solid var(--border-subtle,var(--line));color:var(--ink)}
+.xp-wait{background:rgba(217,119,6,.16)}.xp-ok{background:rgba(22,163,74,.18)}.xp-err{background:rgba(220,38,38,.16)}
+#xpay-usdt-table,#xpay-fee-table,#ppay-table{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+#xpay-usdt-table table,#xpay-fee-table table,#ppay-table table{width:100%;border-collapse:collapse;font-size:14px}
+#xpay-usdt-table caption,#xpay-fee-table caption,#ppay-table caption{text-align:left;font-weight:800;padding:4px 0}
+#xpay-usdt-table th,#xpay-usdt-table td,#xpay-fee-table th,#xpay-fee-table td,#ppay-table th,#ppay-table td{padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.25);text-align:left}

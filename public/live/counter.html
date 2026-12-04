@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bộ đếm LIVE TikTok | LiveMira Counter</title>
+  <link rel="icon" type="image/svg+xml" href="/live/livemira.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/live/css/hud-exact.css">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; padding: 20px; }
+    .counter-card { width: min(440px, 100%); background: var(--panel); border: 1px solid var(--border-strong); border-radius: 20px; padding: 28px 24px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .counter-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); margin: 0 auto 10px; display: block; }
+    .counter-handle { font: 800 20px var(--font-title); color: var(--heading); }
+    .counter-title { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .counter-clock { font: 800 clamp(54px, 15vw, 76px)/1 var(--font-mono); color: var(--gold); margin: 22px 0 8px; font-variant-numeric: tabular-nums; }
+    .counter-clock.urgent { color: var(--red); }
+    .counter-state { font: 700 12px var(--font-title); letter-spacing: 1px; color: var(--cyan); text-transform: uppercase; margin-bottom: 18px; }
+    .counter-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+    .counter-stat { background: var(--panel-2); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px 6px; }
+    .counter-stat b { display: block; font: 800 16px var(--font-mono); color: var(--heading); }
+    .counter-stat small { font-size: 11px; color: var(--text-muted); }
+    .counter-actions { display: flex; flex-direction: column; gap: 10px; }
+  </style>
+</head>
+<body>
+  <main class="counter-card">
+    <img id="c-avatar" class="counter-avatar" src="/live/livemira.svg" alt="">
+    <div id="c-handle" class="counter-handle">@loading…</div>
+    <div id="c-title" class="counter-title">Đang đồng bộ thời gian thực với TikTok LIVE…</div>
+    <div id="c-clock" class="counter-clock">--:--</div>
+    <div id="c-state" class="counter-state">ĐANG TẢI</div>
+    <div class="counter-stats">
+      <div class="counter-stat"><b id="c-coins">-</b><small>Tổng xu</small></div>
+      <div class="counter-stat"><b id="c-ratio">-</b><small>Ratio</small></div>
+      <div class="counter-stat"><b id="c-viewers">-</b><small>Người xem</small></div>
+    </div>
+    <div class="counter-actions">
+      <a id="c-open" class="btn-snipe wide" href="https://www.tiktok.com/live" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Mở phòng trong TikTok ↗</a>
+      <a class="btn-line wide" href="/live/" style="display:grid;place-items:center;text-decoration:none">← Quay lại danh sách LiveMira</a>
+    </div>
+  </main>
+  <script type="module">
+    const savedTheme = localStorage.getItem('roomscope.web.theme') || 'dark';
+    document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+    const ref = new URLSearchParams(location.search).get('ref') || '';
+    const nf = new Intl.NumberFormat('vi-VN');
+    let targetEvent = null;
+    let clockOffset = 0;
+
+    function fmt(ms) {
+      const s = Math.max(0, Math.ceil(ms / 1000));
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    async function sync() {
+      if (!ref) return;
+      try {
+        const r = await fetch('/live/api/counter?ref=' + encodeURIComponent(ref));
+        const j = await r.json();
+        if (!j.ok) {
+          document.getElementById('c-state').textContent = 'PHÒNG ĐÃ HẾT HẠN HOẶC ĐÓNG LIVE';
+          return;
+        }
+        clockOffset = j.t - Date.now();
+        targetEvent = j.event;
+        const room = j.room || j.event;
+        document.getElementById('c-handle').textContent = '@' + room.creator;
+        document.getElementById('c-title').textContent = room.title || (room.rank_label ? 'Xếp hạng: ' + room.rank_label : 'Đang phát trực tiếp trên TikTok');
+        if (room.avatar) document.getElementById('c-avatar').src = room.avatar;
+        document.getElementById('c-open').href = 'https://www.tiktok.com/@' + encodeURIComponent(room.creator) + '/live';
+        if (targetEvent) {
+          const slots = targetEvent.winner_count || 1;
+          document.getElementById('c-coins').textContent = nf.format(targetEvent.total_coins);
+          document.getElementById('c-ratio').textContent = (targetEvent.total_coins / slots).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+          document.getElementById('c-viewers').textContent = nf.format(targetEvent.viewer_count);
+        }
+      } catch {}
+    }
+
+    function tick() {
+      if (!targetEvent) return;
+      const now = Date.now() + clockOffset;
+      const hung = targetEvent.event_kind === 'chest' && targetEvent.chest_status === 'hung';
+      const left = targetEvent.expires_at_ms - now;
+      const clockEl = document.getElementById('c-clock');
+      clockEl.textContent = hung ? '+' + fmt(now - targetEvent.opens_at_ms) : fmt(left);
+      clockEl.classList.toggle('urgent', !hung && left <= 15000);
+      document.getElementById('c-state').textContent = hung ? 'RƯƠNG TREO (ĐÃ QUA GIỜ MỞ)' : left <= 0 ? 'ĐÃ ĐẾN GIỜ MỞ!' : left <= 15000 ? 'SẮP NỔ NGAY!' : 'ĐANG ĐẾM NGƯỢC';
+    }
+
+    sync();
+    setInterval(sync, 4000);
+    setInterval(tick, 250);
+  </script>
+</body>
+</html>

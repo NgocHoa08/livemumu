@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-font="inter" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIVE TikTok có rương, túi – tổng hợp theo thời gian thực | Bot rương LiveMira</title>
+  <meta name="description" content="LiveMira tổng hợp LIVE TikTok có rương, túi xu theo giờ mở. Xem miễn phí: so sánh tổng xu, tỷ lệ, người xem rồi mở phòng trong TikTok.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" type="image/svg+xml" href="/live/livemira.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/live/css/live.css">
+  <link rel="stylesheet" href="/live/css/hud-exact.css">
+  <link rel="stylesheet" href="/live/css/hud-bridge.css">
+  <link rel="stylesheet" href="/live/css/live-slots.css">
+  <link rel="stylesheet" href="/live/css/pay-x.css">
+  <link rel="stylesheet" href="/live/css/join-group.css">
+  <link rel="stylesheet" href="/live/css/key-guide.css">
+  <link rel="stylesheet" href="/live/css/lm-dialog.css">
+  <link rel="stylesheet" href="/live/css/clone-extras.css?v=20261204h">
+</head>
+<body>
+  <div class="wm-page" aria-hidden="true"></div>
+  <div id="toast-hud" class="toast-hud" role="status" aria-live="polite"></div>
+  <a class="skip" href="#feed">Đến danh sách LIVE</a>
+
+  <main class="container" id="main-content">
+    <header class="radar-header">
+      <div class="radar-title">
+        <div class="radar-icon"><img src="/live/livemira.svg" alt="LiveMira"></div>
+        <div class="radar-text">
+          <h1>LiveMira <span class="badge">LIVE</span></h1>
+          <p data-i18n="subtitle">Tổng hợp LIVE có rương, túi</p>
+        </div>
+      </div>
+      <div class="radar-controls">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối">☾</button>
+        <button type="button" id="btn-open-bridge" class="sound-btn tele-btn" data-bridge-modal title="Gửi link rương sang Điện thoại & cài Bot Telegram">📲 Gửi ĐT · Tele</button>
+        <button type="button" class="sound-btn ghost" data-key-modal data-i18n="enter_code">Nhập mã</button>
+        <button type="button" id="tier-pill" class="sound-btn tier" data-screen="plans" aria-label="Gói của bạn">PRO</button>
+      </div>
+    </header>
+
+    <!-- SCREEN: LIVE -->
+    <section id="screen-live" class="screen">
+      <a href="#phone-bridge" class="zalo-group-banner phone-bridge-banner" data-bridge-modal aria-haspopup="dialog">
+        <div class="zalo-banner-content">
+          <span class="zalo-badge" style="background:#2563eb">ĐIỆN THOẠI</span>
+          <div class="zalo-text">
+            <strong>Mở rương trên Điện thoại · Bot Telegram &amp; Ghép nối QR</strong>
+            <small id="bridge-banner-sub">TikTok máy tính ẩn rương xu — bấm để cài Bot Telegram tự bắn rương hoặc quét QR mở thẳng App TikTok!</small>
+          </div>
+        </div>
+        <span class="zalo-join-btn">Kết nối</span>
+      </a>
+
+      <!-- Real-time Radar Status Bar -->
+      <div class="live-ticker" role="status" aria-live="polite">
+        <div class="live-pulse">
+          <span class="live-pulse-dot" id="radar-dot"></span>
+          <span id="connection">Đang kết nối TikTok LIVE…</span>
+        </div>
+        <div class="ticker-actions">
+          <span class="ticker-right"><span id="live-count">0</span> LIVE</span>
+          <button type="button" id="pause-feed" class="ticker-btn">Tạm dừng</button>
+          <button type="button" id="retry-feed" class="ticker-btn" title="Làm mới danh sách">↻</button>
+        </div>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Loại LIVE">
+        <button type="button" data-kind="chest" aria-pressed="true" data-i18n="tab_chest">▣ Rương</button>
+        <button type="button" data-kind="hung" id="hung-kind-tab" aria-pressed="false" hidden>Rương treo</button>
+        <button type="button" data-kind="bag" aria-pressed="false" data-i18n="tab_bag">♧ Túi</button>
+      </div>
+
+      <div class="channel-row" id="channel-tabs" role="tablist" aria-label="Tab LIVE"></div>
+
+      <div class="filter-row">
+        <button type="button" id="time-filter" class="filter-chip">
+          <span>
+            <span>◷ <strong id="time-label">Thời gian</strong></span>
+            <small id="time-sub">Chỉnh trực tiếp (Plus / Pro)</small>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button type="button" id="filter-chip" class="filter-chip premium">
+          <span>
+            <span>⌘ <strong id="filter-label">Bộ lọc nâng cao</strong></span>
+            <small id="filter-sub">Xu, Ratio, Loại rương, Level</small>
+          </span>
+          <span aria-hidden="true">⌘</span>
+        </button>
+      </div>
+
+      <div class="quick-search-bar">
+        <span aria-hidden="true">🔎</span>
+        <input id="quick-search" type="search" placeholder="Tìm nhanh @username, hạng A1/C4 hoặc mã quốc gia (VN, SA, KZ, JO, TR, ID, TH…)" autocomplete="off" spellcheck="false">
+        <span class="qs-count" id="qs-count"></span>
+        <button type="button" id="qs-clear" class="qs-clear" hidden aria-label="Xóa tìm kiếm">×</button>
+      </div>
+      <div id="country-pills" class="country-pills" hidden aria-label="Lọc nhanh theo quốc gia"></div>
+
+      <div class="view-switch" id="view-switch" role="group" aria-label="Kiểu xem LIVE">
+        <button type="button" data-view="list" aria-pressed="true">
+          <span data-i18n="view_list">☰ Danh sách</span>
+          <small data-i18n="view_list_sub">ít giờ lên đầu</small>
+        </button>
+        <button type="button" data-view="slots" class="view-new" data-new="MỚI" aria-pressed="false">
+          <span data-i18n="view_slots">▦ Ô cố định</span>
+          <small data-i18n="view_slots_sub">không trôi</small>
+        </button>
+      </div>
+
+      <div id="message" class="message" role="status" hidden></div>
+
+      <div id="empty" class="empty">
+        <span class="empty-icon">◎</span>
+        <h2>Đang săn rương xu &amp; túi quà thực tế…</h2>
+        <p id="empty-desc">Chỉ hiển thị những phiên TikTok LIVE thực sự đang phát rương xu hoặc túi quà. Hệ thống đang canh trực tiếp các phòng LIVE và sẽ tự hiện ngay lập tức khi có rương/túi nổ ra.</p>
+        <button type="button" id="empty-reset-filters" class="btn-snipe" style="margin:12px auto 0;display:inline-flex" hidden>Xem tất cả &amp; Xóa bộ lọc</button>
+        <button type="button" id="empty-plans" class="text-button" data-plan-info hidden>So sánh gói ↗</button>
+      </div>
+
+      <div id="feed" class="loot-feed" aria-label="Danh sách LIVE">
+        <div data-group="0"></div>
+        <div data-group="1"></div>
+        <div data-group="2"></div>
+        <div data-group="3"></div>
+        <div data-group="4"></div>
+        <div data-group="5"></div>
+        <div data-group="6"></div>
+        <div data-group="7"></div>
+        <div data-group="8"></div>
+        <div data-group="9"></div>
+        <div data-group="10"></div>
+      </div>
+
+      <div id="slot-feed" class="slot-feed" aria-label="Danh sách LIVE ô cố định" hidden></div>
+
+      <div class="feed-tools lm-tools">
+        <div class="lm-share">
+          <form id="lm-share-form" autocomplete="off" novalidate>
+            <input id="lm-share-u" maxlength="200" placeholder="Chia sẻ TikTok đang phát rương (@username hoặc link LIVE)" aria-label="Chia sẻ TikTok đang phát rương" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+            <button id="lm-share-btn" type="submit">Gửi</button>
+          </form>
+          <div class="lm-share-thanks" id="lm-share-thanks" role="status" aria-live="polite" data-text="Cảm ơn bạn đã chia sẻ!"></div>
+        </div>
+        <div class="lm-tools-row">
+          <button type="button" id="lk-free" class="lk-free lk-hot" data-key-modal hidden>Nhận Key Plus/Pro Miễn Phí</button>
+          <small id="updated"></small>
+        </div>
+      </div>
+
+      <section class="panel-hud live-help" aria-labelledby="live-help-title">
+        <span class="section-label">HƯỚNG DẪN LIVE</span>
+        <h2 id="live-help-title" class="screen-title">Cách xem và mở LIVE TikTok có rương, túi</h2>
+        <p>LiveMira tự động tổng hợp theo thời gian thực các phòng TikTok LIVE đang phát sóng có rương xu hoặc túi quà. Chọn phòng phù hợp trên website rồi bấm Mở LIVE để chuyển trực tiếp sang TikTok.</p>
+        <ol class="help-steps">
+          <li>
+            <h3>Loại LIVE</h3>
+            <p>Rương và túi là hai loại phần thưởng trong LIVE. Dùng các nút ở đầu danh sách để xem loại bạn muốn. Phòng sắp mở được xếp trước, giúp bạn so sánh thời gian còn lại.</p>
+          </li>
+          <li>
+            <h3>Xem xu, ratio và số người xem</h3>
+            <p>Tổng xu là lượng xu của rương hoặc túi. Ratio của cả rương và túi đều bằng tổng xu chia cho số suất nhận. Số người tham gia túi và số người xem là thông tin riêng. Ratio không phải xác suất nhận quà.</p>
+          </li>
+          <li>
+            <h3>Bấm Mở LIVE để vào TikTok</h3>
+            <p>Cài ứng dụng TikTok trên thiết bị rồi chọn Mở LIVE ở phòng bạn muốn xem (hoặc mở tab TikTok Web trên máy tính). Bạn tự kiểm tra điều kiện, tham gia và nhận thưởng trong TikTok; website không thao tác thay bạn.</p>
+          </li>
+        </ol>
+        <div class="help-note">
+          <h3>Giới hạn các gói Free · Plus · Pro</h3>
+          <p>Bạn có thể chuyển đổi linh hoạt giữa gói Free, Plus và Pro trong mục <b>Nhập mã</b> hoặc <b>Gói</b> để kiểm thử đầy đủ mọi tính năng lọc thời gian, lọc xu lớn, lọc rương thiếu view và bộ đếm riêng.</p>
+        </div>
+        <div class="live-faq">
+          <h3>Câu hỏi về danh sách LIVE</h3>
+          <details>
+            <summary>Danh sách LIVE lấy dữ liệu từ đâu?</summary>
+            <p>Hệ thống quét trực tiếp các kênh đang phát TikTok LIVE thực tế qua giao thức TikTok Webcast (`api-live/user/room`, `webcast/room/info`, `check_alive` và luồng WebSocket thời gian thực). Khi phòng kết thúc LIVE, thẻ phòng tự động gỡ khỏi danh sách.</p>
+          </details>
+          <details>
+            <summary>Tại sao phòng LIVE biến mất hoặc thời gian thay đổi?</summary>
+            <p>Phòng được cập nhật liên tục khi dữ liệu thay đổi. Phần thưởng đã hết hạn, phòng kết thúc phát trực tiếp hoặc không còn khớp bộ lọc sẽ tự động được bỏ khỏi danh sách.</p>
+          </details>
+          <details>
+            <summary>Kiểu xem “Ô cố định (không trôi)” hoạt động thế nào?</summary>
+            <p>Khác với kiểu Danh sách tự sắp xếp lại vị trí khi thời gian thay đổi, kiểu Ô cố định ghim từng phòng vào một ô cố định để bạn bấm Mở LIVE chính xác mà không sợ danh sách bị trôi dưới ngón tay.</p>
+          </details>
+          <details>
+            <summary>Chia sẻ LIVE có rương như thế nào?</summary>
+            <p>Dán link TikTok LIVE hoặc `@username` vào ô “Chia sẻ TikTok đang phát rương” rồi bấm Gửi. Máy chủ sẽ kiểm tra ngay trạng thái đang phát sóng thực tế trên TikTok và đưa thẳng vào WebSocket theo dõi nếu kênh đang LIVE.</p>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <!-- SCREEN: PLANS -->
+    <section id="screen-plans" class="screen" hidden>
+      <span class="section-label">QUYỀN LỢI GÓI</span>
+      <h2 class="screen-title">Chọn cách khám phá LIVE</h2>
+      <p class="muted" id="plan-status-summary">Quản lý gói sử dụng của bạn. Mở khóa Plus / Pro để dùng đầy đủ tất cả các tab Ratio cao, Rương treo, Tùy chỉnh và Bộ lọc nâng cao.</p>
+
+      <div class="vip-quick-box">
+        <small>⚡ <b>Trải nghiệm nhanh đầy đủ tính năng:</b> Bấm một chạm để chuyển đổi gói sử dụng ngay trên trình duyệt này:</small>
+        <div class="vip-quick-btns">
+          <button type="button" data-quick-tier="free">Dùng thử Free</button>
+          <button type="button" data-quick-tier="plus">Kích hoạt PLUS</button>
+          <button type="button" class="pro-fill" data-quick-tier="pro">Kích hoạt PRO (Full)</button>
+        </div>
+      </div>
+
+      <button type="button" class="plan-code-open" data-key-modal>Đã có mã? Nhập mã kích hoạt</button>
+
+      <a href="#account" class="buy-cta" data-account-modal>
+        <span>
+          <strong>Tài khoản &amp; ví LiveMira</strong>
+          <small>Tạo mã kích hoạt Plus/Pro theo ngày, quản lý thiết bị đang đăng nhập và lịch sử mã đã tạo.</small>
+        </span>
+        <b>MỞ VÍ</b>
+      </a>
+
+      <div class="plans">
+        <article class="plan-card" data-plan-card="free">
+          <span class="plan-tag" data-plan-badge="free">GÓI CƠ BẢN</span>
+          <h3>Free</h3>
+          <p>Tìm LIVE và mở trong TikTok</p>
+          <ul>
+            <li>▣ Rương / ♧ Túi</li>
+            <li>Xem xu, ratio, thời gian còn lại và số người xem</li>
+            <li>Mở các tab: 20/16 · Rương vàng · 🔥 LIVE FEST · ♧ Túi Level 2–10</li>
+          </ul>
+        </article>
+
+        <article class="plan-card plus" data-plan-card="plus">
+          <span class="plan-tag" data-plan-badge="plus">Có thể mua</span>
+          <h3>Plus</h3>
+          <p class="plan-price">20.000 VNĐ/ngày · 500.000 VNĐ/30 ngày</p>
+          <p>Nhiều lựa chọn hơn</p>
+          <ul>
+            <li>Không đặt trần xu và ratio</li>
+            <li>+ Ratio 1 · Ratio ≥ 2 · Ratio ≥ 4 · Rương treo · ♧ Túi Level 1, Level 0</li>
+            <li>Chỉnh thời gian tối thiểu trực tiếp</li>
+            <li>Đánh dấu rương vượt ngưỡng Xu lớn bạn chọn</li>
+            <li>Bộ đếm riêng cho từng phòng</li>
+          </ul>
+          <button type="button" class="plan-buy" data-buy-tier="plus">Mua Plus</button>
+        </article>
+
+        <article class="plan-card pro" data-plan-card="pro">
+          <span class="plan-tag" data-plan-badge="pro">Có thể mua</span>
+          <h3>Pro</h3>
+          <p class="plan-price">25.000 VNĐ/ngày · 700.000 VNĐ/30 ngày</p>
+          <p>Tập trung hoàn toàn vào LIVE</p>
+          <ul>
+            <li>Đầy đủ mọi quyền lợi của Plus</li>
+            <li>+ Ratio ≥ 7 (Lucky picks) · Tab Rương Tùy chỉnh · ♧ Túi Tùy chỉnh</li>
+            <li>Lọc rương thiếu view (VIEW &lt; SUẤT), lọc trạng thái &amp; loại rương, chọn từng Level túi 0–10</li>
+            <li>Không quảng cáo xen kẽ</li>
+          </ul>
+          <button type="button" class="plan-buy pro" data-buy-tier="pro">Mua Pro</button>
+        </article>
+      </div>
+
+      <details class="panel-hud compare" open>
+        <summary>Xem so sánh chi tiết các gói</summary>
+        <div class="table-scroll">
+          <table>
+            <caption>Free · Plus · Pro</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quyền lợi</th>
+                <th scope="col">Free</th>
+                <th scope="col">Plus</th>
+                <th scope="col">Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Tab rương</th>
+                <td>20/16 · Rương vàng · LIVE FEST</td>
+                <td>+ Ratio 1 · Ratio ≥ 2 · Ratio ≥ 4 · Rương treo</td>
+                <td>+ Ratio ≥ 7 · Tùy chỉnh</td>
+              </tr>
+              <tr>
+                <th scope="row">Tab túi</th>
+                <td>Level 2–10</td>
+                <td>+ Level 1, Level 0</td>
+                <td>+ Tùy chỉnh (chọn từng level 0–10)</td>
+              </tr>
+              <tr>
+                <th scope="row">Chọn Rương / Túi</th>
+                <td>Có</td>
+                <td>Có</td>
+                <td>Có</td>
+              </tr>
+              <tr>
+                <th scope="row">Chỉnh thời gian tối thiểu</th>
+                <td>Không</td>
+                <td>Có (trực tiếp)</td>
+                <td>Có (trực tiếp)</td>
+              </tr>
+              <tr>
+                <th scope="row">Bộ lọc nâng cao</th>
+                <td>Không</td>
+                <td>Xu tối thiểu / RƯƠNG LỚN</td>
+                <td>Đầy đủ (Ratio, Loại, Trạng thái, Level)</td>
+              </tr>
+              <tr>
+                <th scope="row">Rương thiếu view / Xu lớn</th>
+                <td>Không</td>
+                <td>RƯƠNG LỚN</td>
+                <td>Có đủ cả hai</td>
+              </tr>
+              <tr>
+                <th scope="row">Bộ đếm riêng</th>
+                <td>Không</td>
+                <td>Có</td>
+                <td>Có</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Ratio = tổng xu / số suất nhận, áp dụng cho cả rương và túi. Số người tham gia túi được hiện riêng. Ratio không phải xác suất nhận quà.</p>
+      </details>
+    </section>
+
+    <!-- SCREEN: SETTINGS -->
+    <section id="screen-settings" class="screen" hidden>
+      <span class="section-label">⚙ TÙY CHỌN</span>
+      <h2 class="screen-title">Theo cách bạn muốn</h2>
+
+      <div class="setting">
+        <div>
+          <strong>Giao diện</strong>
+          <small>Ghi nhớ trên trình duyệt này</small>
+        </div>
+        <select id="theme-select" class="select-hud" aria-label="Giao diện">
+          <option value="light">Sáng</option>
+          <option value="dark">Tối</option>
+          <option value="system">Theo hệ thống</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Kiểu chữ (Font)</strong>
+          <small>Dịu mắt, rõ ràng từng con số</small>
+        </div>
+        <select id="font-select" class="select-hud" aria-label="Kiểu chữ (Font)">
+          <option value="inter">Inter (Đơn giản, êm mắt nhất)</option>
+          <option value="system">System UI (Chuẩn Apple / Android)</option>
+          <option value="vietnam">Be Vietnam Pro (Việt hoá thoáng)</option>
+          <option value="plus-jakarta">Plus Jakarta Sans (Bo tròn)</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Ngôn ngữ</strong>
+          <small>Chuyển đổi tức thì trên trang</small>
+        </div>
+        <select id="language-select" class="select-hud" aria-label="Ngôn ngữ">
+          <option value="vi" selected>Tiếng Việt</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Âm báo</strong>
+          <small>Phát tiếng bíp khi LIVE trong danh sách còn số giây này. 0 = tắt.</small>
+        </div>
+        <form class="sound-row" id="sound-form">
+          <input id="sound-seconds" class="input-hud" type="number" min="0" max="600" step="1" value="10" inputmode="numeric" aria-label="Số giây">
+          <button type="submit" class="btn-mini">Lưu</button>
+        </form>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Chế độ lọc rương &amp; túi thật</strong>
+          <small>Chỉ hiển thị phòng TikTok LIVE có gói tin Rương xu (`WebcastEnvelopeMessage`) hoặc Túi quà (`GoodyBag` / `Lottery`) đang đếm ngược.</small>
+        </div>
+        <span class="hud-tag tag-easy">100% RƯƠNG THẬT</span>
+      </div>
+
+      <div class="setting" style="flex-direction:column;align-items:stretch;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div>
+            <strong>Cookie đọc rương đang đếm dở (Tùy chọn)</strong>
+            <small>Không bắt buộc: để trống vẫn bắt rương bình thường không cần tài khoản. Nếu dán <code>sessionid=...</code> (hoặc biến môi trường <code>TIKTOK_READ_COOKIE</code>), luồng tuần tra sẽ đọc thêm các rương đã thả giữa chừng còn vài chục giây cuối.</small>
+          </div>
+          <span class="hud-tag tag-box" id="read-cookie-badge">KHÔNG DÙNG TK</span>
+        </div>
+        <form id="read-cookie-form" style="display:flex;gap:6px;flex-wrap:wrap">
+          <input id="read-cookie-input" class="input-hud" type="password" autocomplete="off" spellcheck="false" placeholder="Tùy chọn: sessionid=... (để trống nếu chạy không tài khoản)" style="flex:1;min-width:200px">
+          <button type="submit" class="btn-mini">Lưu</button>
+          <button type="button" id="read-cookie-clear" class="btn-line" style="padding:6px 10px;font-size:12px">Xóa</button>
+        </form>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Mở TikTok</strong>
+          <small>Máy tính mở tab TikTok LIVE; điện thoại tự gọi App Link / Deep Link `snssdk1180` &amp; `snssdk1233`.</small>
+        </div>
+        <span class="hud-tag tag-box">↗</span>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Cập nhật LIVE</strong>
+          <small>Luồng WebSocket kết nối trực tiếp máy chủ quét TikTok Webcast theo thời gian thực.</small>
+        </div>
+        <span class="hud-tag tag-easy">TỰ ĐỘNG</span>
+      </div>
+
+      <div class="stats" id="scanner-telemetry">
+        Đang tải thống kê Radar TikTok Webcast…
+      </div>
+    </section>
+
+    <a href="https://www.tiktok.com/live" target="_blank" rel="noopener noreferrer" class="zalo-group-banner app-dl-banner">
+      <div class="zalo-banner-content">
+        <span class="zalo-badge app-dl-badge" aria-hidden="true">▶</span>
+        <div class="zalo-text">
+          <strong>Mở trực tiếp TikTok LIVE toàn cầu</strong>
+          <small>Tương thích mọi trình duyệt máy tính, Android và iOS</small>
+        </div>
+      </div>
+      <span class="zalo-join-btn">TIKTOK LIVE</span>
+    </a>
+
+    <footer class="lm-legal-foot" style="max-width:540px;margin:16px auto 0;padding:14px 8px 96px;border-top:1px solid var(--border-subtle);font-size:12px;line-height:1.55;text-align:center;color:var(--text-muted)">
+      <div><strong>LiveMira Clone · Real-Time TikTok LIVE Aggregator</strong></div>
+      <div>Dữ liệu phòng LIVE được quét trực tiếp từ TikTok Webcast theo thời gian thực. Dịch vụ độc lập, không đại diện TikTok và không tự động thao tác thay người dùng.</div>
+    </footer>
+
+    <!-- BOTTOM DOCK -->
+    <nav class="hud-dock" aria-label="Điều hướng LiveMira">
+      <button type="button" class="dock-btn active" data-screen="live" aria-current="page">
+        <img src="/live/livemira.svg" alt="">
+        <span>LIVE</span>
+      </button>
+      <button type="button" class="dock-btn dock-buy" data-buy-key>
+        <i class="hot-badge" aria-hidden="true">HOT</i>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+        <span>GÓI · MUA KEY</span>
+      </button>
+      <button type="button" class="dock-btn lm-kg-trigger" data-key-guide>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 15.5a5.5 5.5 0 1 1 5.2-7.3H22v3.6h-2.2v3h-3.6v-3h-3.5a5.5 5.5 0 0 1-5.2 3.7zm0-3.4a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2z"/></svg>
+        <span>HD nhận KEY</span>
+      </button>
+      <button type="button" class="dock-btn" data-screen="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1l.4 2.9h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 16.5 12 3.5 3.5 0 0 1 13 15.5z"/></svg>
+        <span>Tùy chọn</span>
+      </button>
+      <button type="button" class="dock-btn" data-screen="plans">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>
+        <span>Bảng gói</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- DIALOG: TIME FILTER -->
+  <dialog id="time-editor" class="dialog-hud">
+    <form method="dialog" id="time-form">
+      <div class="dialog-heading">
+        <span class="eyebrow">BỘ LỌC THỜI GIAN · SĂN NỔ NHANH</span>
+        <button type="submit" class="icon-btn" value="cancel" aria-label="Đóng bộ lọc">×</button>
+      </div>
+      <h2>Khoảng thời gian mở thưởng</h2>
+      <p>Các rương 3–5 phút vẫn được giữ ngầm và sẽ <b>tự động bật lên đầu danh sách</b> ngay khi đồng hồ đếm ngược lọt vào ngưỡng bạn chọn.</p>
+
+      <div class="presets" style="margin-bottom:10px">
+        <button type="button" id="preset-fast-snipe" class="btn-snipe" style="flex:1">⚡ Săn nổ nhanh (10s – 45s)</button>
+        <button type="button" id="preset-all-time" class="btn-line">Mặc định (Tất cả)</button>
+      </div>
+
+      <label for="time-seconds">Thời gian tối thiểu — giây (để kịp mở App TikTok)</label>
+      <input id="time-seconds" class="input-hud" type="number" min="0" max="86400" step="1" value="0" inputmode="numeric" required>
+      <div class="presets" style="margin-bottom:10px">
+        <button type="button" data-seconds="0">0s</button>
+        <button type="button" data-seconds="10">≥ 10s</button>
+        <button type="button" data-seconds="15">≥ 15s</button>
+        <button type="button" data-seconds="30">≥ 30s</button>
+        <button type="button" data-seconds="60">≥ 60s</button>
+      </div>
+
+      <label for="time-max-seconds">Thời gian tối đa — giây (0 = Không giới hạn)</label>
+      <input id="time-max-seconds" class="input-hud" type="number" min="0" max="86400" step="1" value="0" inputmode="numeric" required>
+      <div class="presets">
+        <button type="button" data-max-seconds="0">Tất cả (0s)</button>
+        <button type="button" data-max-seconds="30">≤ 30s</button>
+        <button type="button" data-max-seconds="45">≤ 45s</button>
+        <button type="button" data-max-seconds="60">≤ 60s</button>
+        <button type="button" data-max-seconds="90">≤ 90s</button>
+        <button type="button" data-max-seconds="120">≤ 120s</button>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="submit" class="btn-line" value="cancel">Hủy</button>
+        <button type="submit" class="btn-snipe" value="apply">Áp dụng</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: ADVANCED FILTERS -->
+  <dialog id="filter-editor" class="dialog-hud">
+    <form method="dialog" id="filter-form">
+      <div class="dialog-heading">
+        <span class="eyebrow">PLUS / PRO</span>
+        <button type="submit" class="icon-btn" value="cancel" aria-label="Đóng bộ lọc">×</button>
+      </div>
+      <h2>Bộ lọc nâng cao · Rương</h2>
+      <p class="muted">Bộ lọc được lưu riêng cho từng loại Rương và Túi ngay trên trình duyệt này.</p>
+
+      <div class="filter-grid">
+        <label for="filter-coins">Xu tối thiểu</label>
+        <input id="filter-coins" class="input-hud" type="number" min="0" max="1000000" step="1" value="0" placeholder="0">
+
+        <label for="filter-ratio-from" data-pro-only>Ratio tối thiểu</label>
+        <input id="filter-ratio-from" class="input-hud" data-pro-only type="number" min="0" max="10000" step="0.1" placeholder="VD: 1.25">
+
+        <label for="filter-highcoins" data-filter-kind="chest">Đánh dấu RƯƠNG LỚN từ (xu)</label>
+        <input id="filter-highcoins" class="input-hud" data-filter-kind="chest" type="number" min="0" max="1000000" step="10" placeholder="VD: 200">
+      </div>
+
+      <fieldset data-filter-kind="chest" data-pro-only>
+        <legend>Loại rương</legend>
+        <label><input type="checkbox" data-chest-type="normal" checked> Rương thường</label>
+        <label><input type="checkbox" data-chest-type="gold" checked> Rương vàng</label>
+      </fieldset>
+
+      <fieldset data-filter-kind="chest" data-pro-only>
+        <legend>Trạng thái rương</legend>
+        <label><input type="checkbox" data-chest-state="active" checked> Rương đang đếm giờ</label>
+        <label><input type="checkbox" data-chest-state="hung" checked> Rương treo</label>
+      </fieldset>
+
+      <label class="check" data-filter-kind="chest" data-pro-only>
+        <input type="checkbox" id="filter-low-view">
+        <span>Chỉ hiện rương có <b>View thấp hơn số suất nhận</b> (nhãn <code>VIEW &lt; SUẤT</code>)</span>
+      </label>
+
+      <fieldset data-filter-kind="bag" data-pro-only hidden>
+        <legend>Level túi muốn xem</legend>
+        <div class="levels">
+          <label><input type="checkbox" data-level="0" checked> Lv0</label>
+          <label><input type="checkbox" data-level="1" checked> Lv1</label>
+          <label><input type="checkbox" data-level="2" checked> Lv2</label>
+          <label><input type="checkbox" data-level="3" checked> Lv3</label>
+          <label><input type="checkbox" data-level="4" checked> Lv4</label>
+          <label><input type="checkbox" data-level="5" checked> Lv5</label>
+          <label><input type="checkbox" data-level="6" checked> Lv6</label>
+          <label><input type="checkbox" data-level="7" checked> Lv7</label>
+          <label><input type="checkbox" data-level="8" checked> Lv8</label>
+          <label><input type="checkbox" data-level="9" checked> Lv9</label>
+          <label><input type="checkbox" data-level="10" checked> Lv10</label>
+        </div>
+      </fieldset>
+
+      <div class="dialog-actions">
+        <button type="button" id="filter-reset" class="btn-line">Đặt lại</button>
+        <button type="submit" class="btn-line" value="cancel">Hủy</button>
+        <button type="submit" class="btn-snipe" value="apply">Áp dụng</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: ENTER ACTIVATION CODE -->
+  <dialog id="key-dialog" class="lm-modal" aria-labelledby="plan-activate-title">
+    <div class="lm-modal-head">
+      <h2 id="plan-activate-title">Kích hoạt Plus / Pro</h2>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Đóng">×</button>
+    </div>
+    <div class="lm-modal-body">
+      <section class="plan-activate">
+        <div id="key-msg" class="plan-msg" hidden></div>
+
+        <div id="active-key-box" class="panel-hud plan-current" hidden>
+          <h3>Gói đang kích hoạt: <strong id="active-key-tier">PRO</strong></h3>
+          <p class="muted">Mã thiết bị: <code id="active-key-code">LM-PRO-VIP-2026</code></p>
+          <p class="muted" id="active-key-left">Còn lại: 30 ngày 0 giờ</p>
+          <button type="button" id="btn-remove-key" class="btn-line wide">Gỡ mã khỏi thiết bị này (về Free)</button>
+        </div>
+
+        <div class="vip-quick-box">
+          <small>🎁 <b>Mã VIP tích hợp sẵn:</b> Nhấn để nhận &amp; điền tự động mã Plus hoặc Pro miễn phí:</small>
+          <div class="vip-quick-btns">
+            <button type="button" id="btn-gen-plus">Nhận Key PLUS</button>
+            <button type="button" id="btn-gen-pro" class="pro-fill">Nhận Key PRO</button>
+          </div>
+        </div>
+
+        <p class="muted">Nhập mã kích hoạt để mở Plus hoặc Pro trên thiết bị này (VD: <code>LM-PRO-VIP-2026</code> hoặc <code>LM-PLUS-VIP-2026</code>).</p>
+        <form id="key-activate-form" class="plan-form">
+          <label for="plan-key">Mã kích hoạt</label>
+          <input id="plan-key" name="key" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LM-PRO-XXXX-XXXX-XXXX" required>
+          <button type="submit">Kích hoạt</button>
+        </form>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: BUY KEY (MBPAY + CARD) -->
+  <dialog id="buy-dialog" class="lm-modal lm-modal-buy" aria-labelledby="mbpay-title">
+    <div class="lm-modal-head">
+      <h2 id="mbpay-title">Mua Plus / Pro bằng chuyển khoản</h2>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Đóng">×</button>
+    </div>
+    <div class="lm-modal-body">
+      <section id="mbpay" class="panel-hud mbpay">
+        <form id="mbpay-form">
+          <fieldset id="mbpay-inputs">
+            <legend>Chọn gói</legend>
+            <div class="mbpay-tiers">
+              <label class="mbpay-tier">
+                <input type="radio" name="mbpay-tier" value="plus">
+                <span><b>Plus</b><small>20.000 VNĐ/ngày · 500.000 VNĐ/30 ngày</small></span>
+                <button type="button" class="mbpay-info" data-tier-info aria-expanded="false" aria-controls="mbpay-info-plus" aria-label="Quyền lợi Plus">!</button>
+              </label>
+              <label class="mbpay-tier">
+                <input type="radio" name="mbpay-tier" value="pro" checked>
+                <span><b>Pro</b><small>25.000 VNĐ/ngày · 700.000 VNĐ/30 ngày</small></span>
+                <button type="button" class="mbpay-info" data-tier-info aria-expanded="false" aria-controls="mbpay-info-pro" aria-label="Quyền lợi Pro">!</button>
+              </label>
+            </div>
+
+            <div id="mbpay-info-plus" class="mbpay-info-box" hidden>
+              <strong>QUYỀN LỢI GÓI · Plus</strong>
+              <ul>
+                <li>Không đặt trần xu và ratio</li>
+                <li>+ Ratio 1 · Ratio ≥ 2 · Ratio ≥ 4 · Rương treo · Túi Level 1, Level 0</li>
+                <li>Chỉnh thời gian tối thiểu &amp; Bộ đếm riêng</li>
+              </ul>
+            </div>
+
+            <div id="mbpay-info-pro" class="mbpay-info-box" hidden>
+              <strong>QUYỀN LỢI GÓI · Pro</strong>
+              <ul>
+                <li>Đầy đủ quyền lợi Plus + Ratio ≥ 7 + Tab Rương &amp; Túi Tùy chỉnh</li>
+                <li>Lọc rương thiếu view (VIEW &lt; SUẤT), chọn từng Level túi 0–10</li>
+              </ul>
+            </div>
+
+            <p class="muted">Chuyển bao nhiêu được bấy nhiêu thời gian (tính đến từng phút). Từ 30 ngày tính theo giá tháng.</p>
+
+            <div id="mbpay-amountbox">
+              <label for="mbpay-amount">Số tiền (VNĐ)</label>
+              <input id="mbpay-amount" type="number" inputmode="numeric" min="5000" max="100000000" step="1000" value="25000" required>
+              <div class="mbpay-presets">
+                <button type="button" data-pay-days="1">1 ngày</button>
+                <button type="button" data-pay-days="7">7 ngày</button>
+                <button type="button" data-pay-days="30">30 ngày</button>
+                <button type="button" data-pay-days="60">60 ngày</button>
+              </div>
+              <p id="mbpay-estimate" aria-live="polite">Bạn sẽ nhận: 1 ngày 0 giờ Pro</p>
+            </div>
+
+            <button type="submit" id="mbpay-create">Tạo mã thanh toán</button>
+          </fieldset>
+        </form>
+
+        <div id="mbpay-summary" class="mbpay-summary" hidden>
+          <div>
+            <b id="mbpay-sum-title"></b>
+            <small id="mbpay-sum-sub"></small>
+          </div>
+          <button type="button" id="mbpay-change">Đổi số tiền</button>
+        </div>
+
+        <div id="mbpay-order" hidden>
+          <div id="mbpay-big" class="pay-big"></div>
+          <img id="mbpay-qr" width="240" height="300" alt="Mã QR chuyển khoản MB" referrerpolicy="no-referrer">
+          <div id="mbpay-bank"></div>
+          <div class="demo-bank">
+            <small>CHẾ ĐỘ MÔ PHỎNG THANH TOÁN TỰ ĐỘNG (CLONE)</small>
+            <button type="button" id="mbpay-paid">Tôi đã chuyển khoản (Cấp Key ngay)</button>
+          </div>
+        </div>
+
+        <p id="mbpay-message" class="pay-message" role="status" aria-live="polite"></p>
+
+        <div id="mbpay-success" class="pay-success" hidden>
+          <div class="bank-row">
+            <span><small>Mã kích hoạt vừa cấp</small><b id="mbpay-key"></b></span>
+            <button type="button" id="mbpay-copy-key" class="btn-mini">Sao chép</button>
+          </div>
+          <button type="button" id="mbpay-apply" class="btn-snipe wide">Áp dụng ngay trên thiết bị này</button>
+        </div>
+
+        <div id="mbpay-history" class="pay-history" hidden>
+          <h4>Mã đã tạo gần đây</h4>
+          <ul id="mbpay-history-list"></ul>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: ACCOUNT & WALLET -->
+  <dialog id="account-dialog" class="lm-modal" aria-labelledby="account-modal-title">
+    <div class="lm-modal-head">
+      <h2 id="account-modal-title">Tài khoản &amp; Ví LiveMira</h2>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Đóng">×</button>
+    </div>
+    <div class="lm-modal-body">
+      <div class="stats" id="account-device-info"></div>
+      <div class="vip-quick-box" style="margin-top:12px">
+        <small>Đổi nhanh cấp độ tài khoản để kiểm tra giao diện Free / Plus / Pro:</small>
+        <div class="vip-quick-btns">
+          <button type="button" data-quick-tier="free">Gói Free</button>
+          <button type="button" data-quick-tier="plus">Gói Plus</button>
+          <button type="button" class="pro-fill" data-quick-tier="pro">Gói Pro</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:10px">Mọi bộ lọc, âm báo, chế độ hiển thị (Danh sách / Ô cố định) và key kích hoạt đều được lưu tự động trên thiết bị này.</p>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: COMMUNITY GROUP -->
+  <dialog id="lm-join-group" class="lm-join" lang="vi" aria-labelledby="lm-join-title">
+    <button type="button" class="lm-join__close" data-modal-close aria-label="Đóng">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <span class="lm-join__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19c.5-3.2 3-5 6.2-5s5.7 1.8 6.2 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.3 0 4 1.4 4.4 4"/></svg>
+    </span>
+    <h2 id="lm-join-title" class="lm-join__title">Tham gia cộng đồng &amp; Nhận Key</h2>
+    <p class="lm-join__desc">Chọn kênh liên hệ hoặc nhận ngay Key PRO miễn phí tích hợp sẵn ngay bên dưới.</p>
+    <div class="lm-join__opts">
+      <a class="lm-join__opt lm-join__opt--tele" href="https://t.me/+FcJUCIQbAzU3N2E1" target="_blank" rel="noopener noreferrer">
+        <span class="lm-join__logo" aria-hidden="true">TG</span>
+        <span class="lm-join__text"><strong>Nhóm Telegram</strong><small>Mở bằng ứng dụng Telegram</small></span>
+      </a>
+      <a class="lm-join__opt lm-join__opt--zalo" href="https://zalo.me/g/mxp3obs3y4dtm5ofed1w" target="_blank" rel="noopener noreferrer">
+        <span class="lm-join__logo lm-join__logo--text" aria-hidden="true">Zalo</span>
+        <span class="lm-join__text"><strong>Nhóm Zalo</strong><small>Mở bằng ứng dụng Zalo</small></span>
+      </a>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: KEY GUIDE -->
+  <dialog id="lm-key-guide" class="kgd" aria-labelledby="kgd-title">
+    <div class="kgd-shell">
+      <div class="kgd-head">
+        <h2 id="kgd-title">Hướng dẫn nhận &amp; kích hoạt KEY</h2>
+        <button type="button" class="kgd-close" data-modal-close aria-label="Đóng">×</button>
+      </div>
+      <div class="kgd-body">
+        <p class="kgd-lead">Chỉ mất vài giây để mở khóa toàn bộ tính năng Plus / Pro ngay trên trang LIVE.</p>
+        <div class="kgd-notes">
+          <h3>Các bước thực hiện</h3>
+          <ul>
+            <li><b>Cách 1 (Nhanh nhất):</b> Bấm nút <b>Nhập mã</b> ở góc trên cùng bên phải, chọn <b>Nhận Key PRO</b> rồi bấm <b>Kích hoạt</b>.</li>
+            <li><b>Cách 2 (Mô phỏng Mua Key QR):</b> Bấm <b>GÓI · MUA KEY</b> ở thanh dưới cùng → chọn gói Plus/Pro → bấm <b>Tạo mã thanh toán</b> → bấm <b>Tôi đã chuyển khoản</b> để nhận mã tự động.</li>
+            <li><b>Cách 3 (Mã VIP dùng chung):</b> Nhập trực tiếp mã <code>LM-PRO-VIP-2026</code> hoặc <code>LM-PLUS-VIP-2026</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="kgd-actions">
+        <button type="button" class="kgd-btn kgd-primary" data-open-key-from-guide>Mở hộp Nhập mã ngay</button>
+        <button type="button" class="kgd-btn" data-open-buy-from-guide>Mở hộp Mua Key</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: PHONE BRIDGE & TELEGRAM BOT -->
+  <dialog id="bridge-dialog" class="lm-modal" aria-labelledby="bridge-modal-title">
+    <div class="lm-modal-head">
+      <h2 id="bridge-modal-title">📲 Mở Rương trên Điện thoại &amp; Bot Telegram</h2>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Đóng">×</button>
+    </div>
+    <div class="lm-modal-body">
+      <div class="bridge-grid">
+        <!-- Quick single-room QR when triggered from a specific room -->
+        <div id="bridge-room-spot" class="bridge-box" hidden style="border-color:#fe2c55">
+          <h3 id="bridge-spot-title">🎁 Quét mở ngay phòng đang chọn trên App TikTok</h3>
+          <div class="bridge-qr-wrap">
+            <img id="bridge-spot-qr" alt="QR mở phòng TikTok">
+            <div class="bridge-qr-info">
+              <div>Đưa camera điện thoại hoặc Zalo quét mã này để nhảy thẳng vào <b>App TikTok</b> và nhặt rương ngay!</div>
+              <div id="bridge-spot-meta" style="margin-top:6px;font-weight:700;color:var(--heading)"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option 1: Wi-Fi Companion Receiver (Zero setup) -->
+        <div class="bridge-box">
+          <h3>⚡ Cách 1: Ghép nối trực tiếp qua Wi-Fi (Không cần tạo Bot)</h3>
+          <div class="bridge-qr-wrap">
+            <img id="bridge-lan-qr" alt="QR ghép nối điện thoại">
+            <div class="bridge-qr-info">
+              <div>Điện thoại bắt chung Wi-Fi với máy tính → quét mã QR bên cạnh để mở màn hình <b>LiveMira Điện thoại</b>.</div>
+              <div style="margin-top:4px">Khi bạn bấm <b>“📲 Gửi ĐT”</b> ở bất kỳ phòng nào trên máy tính, điện thoại sẽ <b>tự rung &amp; bật thẳng App TikTok</b>!</div>
+              <span class="bridge-url-chip" id="bridge-lan-url">Đang lấy IP mạng LAN…</span>
+              <div id="bridge-paired-status" style="margin-top:6px;font-weight:700;color:#10b981"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option 2: Telegram Bot Auto-Push & 1-Tap Push (Works on 4G/5G anywhere) -->
+        <form id="tg-config-form" class="bridge-box">
+          <h3>🤖 Cách 2: Bot Telegram tự động bắn rương về Điện thoại (Cả 4G/5G)</h3>
+          <p class="muted" style="margin:0 0 8px;font-size:12px;line-height:1.45">
+            1. Mở Telegram tìm <b>@BotFather</b> → gõ <code>/newbot</code> để lấy <b>Bot Token</b>.<br>
+            2. Dán Token vào ô dưới, mở Bot vừa tạo bấm <b>Start</b> (<code>/start</code>), rồi nhấn <b>“🔍 Tự lấy Chat ID”</b>!
+          </p>
+
+          <div id="tg-status-msg" class="plan-msg" hidden style="margin-bottom:8px"></div>
+
+          <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Bot Token (từ @BotFather)</label>
+          <input id="tg-bot-token" class="input-hud" type="text" autocomplete="off" spellcheck="false" placeholder="VD: 7123456789:AAHxyz..." style="width:100%;margin-bottom:8px">
+
+          <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Chat ID nhận rương (Cá nhân hoặc Nhóm)</label>
+          <div class="tg-row-inline">
+            <input id="tg-chat-id" class="input-hud" type="text" autocomplete="off" placeholder="Bấm Tự lấy Chat ID →">
+            <button type="button" id="btn-detect-chat" class="btn-mini" style="white-space:nowrap;padding:8px 11px">🔍 Tự lấy Chat ID</button>
+          </div>
+
+          <div class="tg-form-grid">
+            <label>
+              <span>Xu tối thiểu tự bắn</span>
+              <input id="tg-min-coins" class="input-hud" type="number" min="0" max="100000" step="1" value="10">
+            </label>
+            <label>
+              <span>Ratio tối thiểu</span>
+              <input id="tg-min-ratio" class="input-hud" type="number" min="0" max="1000" step="0.05" value="0">
+            </label>
+            <label>
+              <span>Thời gian còn ≥ (giây)</span>
+              <input id="tg-min-sec" class="input-hud" type="number" min="0" max="600" step="5" value="15">
+            </label>
+            <label>
+              <span>Thời gian còn ≤ (0 = bắn ngay)</span>
+              <input id="tg-max-sec" class="input-hud" type="number" min="0" max="3600" step="5" value="60">
+            </label>
+            <label style="grid-column:1/-1">
+              <span>Lọc quốc gia (trống = tất cả)</span>
+              <input id="tg-countries" class="input-hud" type="text" placeholder="VD: VN, SA, KZ">
+            </label>
+          </div>
+
+          <div class="tg-checks">
+            <label><input type="checkbox" id="tg-auto-push" checked> <span><b>Tự động bắn ngay</b> mọi rương/túi mới khớp điều kiện về Telegram</span></label>
+            <label><input type="checkbox" id="tg-auto-delete" checked> <span><b>Tự động xóa/thu hồi</b> tin nhắn trên Telegram ngay khi rương đã mở xong</span></label>
+            <label><input type="checkbox" id="tg-only-lowview"> <span>Chỉ tự bắn những rương <b>VIEW &lt; SUẤT</b> (tỷ lệ ăn cao nhất)</span></label>
+          </div>
+
+          <div class="tg-actions">
+            <button type="submit" class="btn-snipe">💾 Lưu cài đặt Bot</button>
+            <button type="button" id="btn-tg-test" class="btn-line">🚀 Gửi thử sang Điện thoại</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FLOATING SUPPORT CHAT -->
+  <button type="button" id="chat-fab" class="lm-chat-fab" aria-expanded="false" aria-controls="chat-panel">
+    <span>💬</span> <span>Chat hỗ trợ</span>
+  </button>
+  <aside id="chat-panel" class="lm-chat-panel" hidden aria-label="Chat hỗ trợ LiveMira">
+    <div class="lm-chat-head">
+      <span>Trợ lý LiveMira LIVE</span>
+      <button type="button" id="chat-close" aria-label="Đóng chat">×</button>
+    </div>
+    <div id="chat-log" class="lm-chat-log">
+      <div class="lm-chat-msg bot">Xin chào! Gõ <b>key</b> để nhận mã PRO miễn phí, gõ <b>status</b> để xem số phòng TikTok LIVE đang quét, hoặc dán <b>@username</b> để kiểm tra kênh LIVE ngay!</div>
+    </div>
+    <form id="chat-form" class="lm-chat-form" autocomplete="off">
+      <input id="chat-input" type="text" placeholder="Nhập tin nhắn (key, status, @user)..." maxlength="160">
+      <button type="submit">Gửi</button>
+    </form>
+  </aside>
+
+  <script type="module" src="/live/js/app.mjs?v=20261204h"></script>
+</body>
+</html>

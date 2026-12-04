@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LiveMira Phone · Nhận Rương Mở App TikTok</title>
+  <link rel="icon" type="image/svg+xml" href="/live/livemira.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #24324d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --pink: #fe2c55;
+      --blue: #2563eb;
+      --gold: #f59e0b;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 14px 12px 48px;
+      max-width: 520px;
+      margin-inline: auto;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .brand h1 { font-size: 16px; margin: 0; }
+    .brand small { color: var(--green); font-size: 12px; font-weight: 600; }
+    .mode-box {
+      margin: 12px 0;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .toggle-row input { width: 20px; height: 20px; accent-color: var(--pink); }
+    .app-ver {
+      display: flex;
+      gap: 6px;
+    }
+    .app-ver button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .app-ver button.active {
+      border-color: var(--blue);
+      background: rgba(37, 99, 235, 0.2);
+      color: #fff;
+    }
+    /* Alert popup when PC pushes a room */
+    .push-alert {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      background: linear-gradient(135deg, #1e1b4b, #31102f);
+      border: 2px solid var(--pink);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 36px rgba(254, 44, 85, 0.35);
+      animation: pop 0.22s ease-out;
+    }
+    .push-alert[hidden] { display: none !important; }
+    @keyframes pop {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .push-alert .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--pink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .push-alert h2 { margin: 0 0 6px; font-size: 18px; }
+    .push-alert p { margin: 0 0 12px; font-size: 13.5px; color: #e2e8f0; }
+    .big-open {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 15px;
+      border-radius: 12px;
+      background: var(--pink);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+    }
+    .sec-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item.gold { border-color: rgba(245, 158, 11, 0.6); }
+    .item-left { min-width: 0; flex: 1; }
+    .item-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .item-user { font-weight: 800; font-size: 15px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: rgba(37, 99, 235, 0.2); color: #93c5fd; }
+    .badge.easy { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .item-meta { font-size: 13px; color: #cbd5e1; }
+    .item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .clock { font-family: ui-monospace, monospace; font-size: 16px; font-weight: 800; color: var(--gold); }
+    .open-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .empty {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/live/livemira.svg" alt="">
+      <div>
+        <h1>LiveMira · Điện thoại</h1>
+        <small id="ws-status">● Đang kết nối máy tính…</small>
+      </div>
+    </div>
+    <a href="/live/" style="color:#60a5fa;font-size:12.5px;font-weight:700;text-decoration:none">Bản đầy đủ ↗</a>
+  </header>
+
+  <section class="mode-box">
+    <label class="toggle-row">
+      <span>⚡ Tự nhảy sang App TikTok khi bấm từ Máy tính</span>
+      <input type="checkbox" id="auto-jump" checked>
+    </label>
+    <div class="app-ver" id="scheme-picker">
+      <button type="button" data-scheme="snssdk1180" class="active">TikTok VN / Châu Á</button>
+      <button type="button" data-scheme="snssdk1233">TikTok Quốc tế</button>
+    </div>
+  </section>
+
+  <div id="push-alert" class="push-alert" hidden>
+    <span class="tag">📲 TỪ MÁY TÍNH GỬI SANG</span>
+    <h2 id="pa-user">@username</h2>
+    <p id="pa-meta">20/16 xu · Còn 02:30</p>
+    <a id="pa-btn" class="big-open" href="#">🚀 CHẠM MỞ APP TIKTOK NGAY</a>
+  </div>
+
+  <div class="sec-title">DANH SÁCH RƯƠNG &amp; TÚI ĐANG NỔ (<span id="cnt">0</span>)</div>
+  <div id="list" class="list"></div>
+  <div id="empty" class="empty">
+    Đang ghép nối trực tiếp với máy tính của bạn.<br>
+    Khi có rương nổ hoặc khi bạn bấm <b>“📲 Gửi ĐT”</b> trên máy tính, phòng sẽ hiện ngay tại đây để mở thẳng bằng <b>App TikTok</b>!
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    let scheme = localStorage.getItem("lm.phone.scheme") || "snssdk1180";
+    let autoJump = localStorage.getItem("lm.phone.autoJump") !== "0";
+    let events = [];
+    let clockOffset = 0;
+
+    $("#auto-jump").checked = autoJump;
+    $("#auto-jump").addEventListener("change", (e) => {
+      autoJump = e.target.checked;
+      localStorage.setItem("lm.phone.autoJump", autoJump ? "1" : "0");
+    });
+
+    document.querySelectorAll("[data-scheme]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.scheme === scheme);
+      b.addEventListener("click", () => {
+        scheme = b.dataset.scheme;
+        localStorage.setItem("lm.phone.scheme", scheme);
+        document.querySelectorAll("[data-scheme]").forEach((x) => x.classList.toggle("active", x === b));
+        render();
+      });
+    });
+
+    function deepUrlFor(roomId, creator) {
+      const ua = navigator.userAgent || "";
+      const webFallback = "https://www.tiktok.com/@" + encodeURIComponent(creator) + "/live";
+      if (/Android/i.test(ua)) {
+        const pkg = scheme === "snssdk1233" ? "com.zhiliaoapp.musically" : "com.ss.android.ugc.trill";
+        return `intent://live?room_id=${roomId}#Intent;scheme=${scheme};package=${pkg};S.browser_fallback_url=${encodeURIComponent(webFallback)};end`;
+      }
+      return `${scheme}://live?room_id=${roomId}`;
+    }
+
+    function fmt(ms) {
+      const s = Math.max(0, Math.ceil(ms / 1000));
+      return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function beepAndVibrate() {
+      try { navigator.vibrate && navigator.vibrate([120, 60, 150]); } catch {}
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.frequency.value = 960;
+        g.gain.value = 0.1;
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+        osc.onended = () => ctx.close();
+      } catch {}
+    }
+
+    function render() {
+      const now = Date.now() + clockOffset;
+      const valid = events.filter((e) => e.expires_at_ms > now);
+      $("#cnt").textContent = valid.length;
+      $("#empty").hidden = valid.length > 0;
+      const box = $("#list");
+      box.replaceChildren();
+
+      for (const e of valid) {
+        const div = document.createElement("div");
+        div.className = "item" + (e.chest_type === "gold" ? " gold" : "");
+        const denom = Math.max(1, e.winner_count || 1);
+        const ratio = (e.total_coins / denom).toFixed(2).replace(/\.00$/, "");
+        const easy = e.event_kind === "chest" && e.viewer_count < denom;
+        const deep = deepUrlFor(e.room_id, e.creator);
+
+        div.innerHTML = `
+          <div class="item-left">
+            <div class="item-head">
+              <span class="item-user">@${e.creator}</span>
+              <span class="badge">${e.country_code || "VN"}${e.rank_label ? " · " + e.rank_label : ""}</span>
+              ${easy ? '<span class="badge easy">VIEW &lt; SUẤT</span>' : ""}
+            </div>
+            <div class="item-meta">🪙 <b>${e.total_coins}/${denom}</b> (Ratio ${ratio}) · 👥 ${e.viewer_count}</div>
+          </div>
+          <div class="item-right">
+            <span class="clock">${fmt(e.expires_at_ms - now)}</span>
+            <a class="open-btn" href="${deep}">MỞ APP</a>
+          </div>
+        `;
+        box.append(div);
+      }
+    }
+
+    function connect() {
+      const proto = location.protocol === "https:" ? "wss:" : "ws:";
+      const ws = new WebSocket(`${proto}//${location.host}/live/ws?role=phone`);
+      ws.onopen = () => {
+        $("#ws-status").textContent = "● Đã ghép nối trực tiếp với Máy tính";
+        $("#ws-status").style.color = "#10b981";
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "snapshot") {
+            if (msg.t) clockOffset = msg.t - Date.now();
+            events = msg.rows || [];
+            render();
+          } else if (msg.type === "remote_open" && msg.event) {
+            const e = msg.event;
+            const deep = deepUrlFor(e.room_id, e.creator);
+            beepAndVibrate();
+            $("#pa-user").textContent = `@${e.creator} (${e.country_code || "VN"})`;
+            $("#pa-meta").textContent = `🪙 ${e.total_coins}/${e.winner_count} xu · 👥 ${e.viewer_count} người xem`;
+            $("#pa-btn").href = deep;
+            $("#push-alert").hidden = false;
+            if (autoJump) {
+              location.href = deep;
+            }
+          }
+        } catch {}
+      };
+      ws.onclose = () => {
+        $("#ws-status").textContent = "○ Đang kết nối lại…";
+        $("#ws-status").style.color = "#f59e0b";
+        setTimeout(connect, 2500);
+      };
+    }
+
+    connect();
+    setInterval(render, 1000);
+  </script>
+</body>
+</html>

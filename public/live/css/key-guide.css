@@ -1,0 +1,56 @@
+/* Popup "HD nhận KEY" toàn màn hình (2026-11-02, Claude) */
+.kgd{--kg-bg:#f5f8ff;--kg-card:#fff;--kg-ink:#14213d;--kg-muted:#5b6b85;--kg-line:#dde6f5;--kg-accent:#2563eb;--kg-soft:#eaf1ff;--kg-warn:#fff7e6;
+  position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--kg-bg);color:var(--kg-ink);
+  font:15px/1.55 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;z-index:2147483000}
+html[data-theme=dark] .kgd{--kg-bg:#0f1a2c;--kg-card:#17243a;--kg-ink:#e6eeff;--kg-muted:#9fb0ca;--kg-line:#2b3a53;--kg-accent:#7aa8ff;--kg-soft:#1d3155;--kg-warn:#2d2a1c}
+.kgd::backdrop{background:rgba(8,15,30,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.kgd[open]{display:flex}
+html.kgd-open,html.kgd-open body{overflow:hidden}
+.kgd *{box-sizing:border-box}
+.kgd-shell{display:flex;flex-direction:column;width:100%;height:100%}
+.kgd-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--kg-line);background:var(--kg-card)}
+.kgd-head h2{flex:1;margin:0;font-size:19px;line-height:1.3;font-weight:800;color:var(--kg-ink)}
+.kgd-close{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--kg-line);background:var(--kg-card);color:var(--kg-ink);font-size:26px;line-height:1;cursor:pointer}
+.kgd-close:focus-visible,.kgd-btn:focus-visible,.kgd a:focus-visible{outline:3px solid #8bb4ff;outline-offset:2px}
+.kgd-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px;width:100%}
+.kgd-lead{margin:0 0 14px;color:var(--kg-muted);font-size:15px}
+.kgd-video{margin:0 auto 18px;max-width:300px}
+.kgd-video video{display:block;width:100%;height:auto;aspect-ratio:720/1154;border-radius:16px;background:#0b1528;border:1px solid var(--kg-line)}
+.kgd-video figcaption{margin-top:8px;font-size:13px;color:var(--kg-muted);text-align:center}
+.kgd-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.kgd-step{display:flex;gap:12px;align-items:flex-start;background:var(--kg-card);border:1px solid var(--kg-line);border-radius:16px;padding:10px}
+.kgd-shot{flex:none;display:block;width:104px;border-radius:10px;overflow:hidden;border:1px solid var(--kg-line);background:var(--kg-soft)}
+.kgd-shot img{display:block;width:100%;height:auto}
+.kgd-text{min-width:0}
+.kgd-text b{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.3px;color:#fff;background:var(--kg-accent);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+html[data-theme=dark] .kgd-text b{color:#0f1a2c}
+.kgd-text p{margin:0;font-size:15px;line-height:1.5;color:var(--kg-ink)}
+.kgd-notes{margin:16px 0 0;background:var(--kg-warn);border:1px solid var(--kg-line);border-radius:16px;padding:12px 14px}
+.kgd-notes h3{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--kg-ink)}
+.kgd-notes ul{margin:0;padding-inline-start:20px}
+.kgd-notes li{margin:4px 0;font-size:14px;color:var(--kg-ink)}
+.kgd-free{margin:14px 0 4px;font-size:14px;color:var(--kg-muted)}
+.kgd-free a{color:var(--kg-accent);font-weight:700}
+.kgd-actions{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--kg-line);background:var(--kg-card);justify-content:center}
+.kgd-btn{flex:1 1 30%;min-width:0;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--kg-line);background:var(--kg-card);color:var(--kg-accent);font-weight:700;font-size:14px;line-height:1.25;text-decoration:none}
+.kgd-btn.kgd-primary{background:var(--kg-accent);border-color:var(--kg-accent);color:#fff}
+html[data-theme=dark] .kgd-btn.kgd-primary{color:#0f1a2c}
+@media (max-width:420px){.kgd-video{max-width:230px}.kgd-btn{flex-basis:calc(50% - 4px);min-height:40px;font-size:13px}.kgd-btn.kgd-primary{flex-basis:100%;order:-1}}
+/* Màn hình lớn: hộp nổi giữa màn hình, video bên trái, các bước bên phải */
+@media (min-width:760px){
+  .kgd{inset:0;width:min(1080px,calc(100% - 48px));height:min(860px,calc(100% - 48px));margin:auto;border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(8,15,30,.45)}
+  .kgd-head{padding:14px 20px}
+  .kgd-head h2{font-size:22px}
+  .kgd-body{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:24px;align-content:start;padding:18px 20px 20px}
+  .kgd-lead{grid-column:1/-1}
+  .kgd-video{grid-column:1;grid-row:2/span 3;align-self:start;position:sticky;top:0;margin:0;max-width:none}
+  .kgd-steps,.kgd-notes,.kgd-free{grid-column:2}
+  .kgd-shot{width:96px}
+  .kgd-actions{padding:12px 20px;justify-content:flex-end}
+  .kgd-btn{flex:0 1 auto;min-width:170px}
+}
+@media (min-width:1040px){.kgd-steps{grid-template-columns:1fr 1fr}}
+/* Nút mở popup trong thanh điều hướng (dock /live/ dùng nguyên style .dock-btn) */
+.lm-kg-trigger{cursor:pointer}
+.main-nav .lm-kg-trigger,.livemira-site-header .main-nav > a.lm-kg-trigger{color:#2563eb;-webkit-text-fill-color:#2563eb;font-weight:800;white-space:nowrap}
+html[data-theme=dark] .main-nav .lm-kg-trigger,html[data-theme=dark] .livemira-site-header .main-nav > a.lm-kg-trigger{color:#7aa8ff;-webkit-text-fill-color:#7aa8ff}
